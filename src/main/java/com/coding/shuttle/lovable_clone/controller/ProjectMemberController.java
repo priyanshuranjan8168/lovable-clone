@@ -5,6 +5,7 @@ import com.coding.shuttle.lovable_clone.dto.member.InviteMemberRequest;
 import com.coding.shuttle.lovable_clone.dto.member.MemberResponse;
 import com.coding.shuttle.lovable_clone.dto.member.UpdateMemberRoleRequest;
 import com.coding.shuttle.lovable_clone.entity.ProjectMember;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -26,7 +27,7 @@ public class ProjectMemberController {
     @PostMapping
     public ResponseEntity<MemberResponse> inviteMember(
             @PathVariable Long projectId,
-            @RequestBody InviteMemberRequest request
+            @RequestBody @Valid InviteMemberRequest request
     ){
        Long userId=1L;
        return ResponseEntity.status(HttpStatus.CREATED).body(projectMemberService.inviteMember(projectId,request,userId));
@@ -35,17 +36,18 @@ public class ProjectMemberController {
     @PatchMapping("/{memberId}")
     public ResponseEntity<MemberResponse> updateMemberRole( @PathVariable Long projectId,
                                                             @PathVariable Long memberId,
-                                                            @RequestBody UpdateMemberRoleRequest request){
+                                                            @RequestBody @Valid UpdateMemberRoleRequest request){
       Long userId=1L;
       return ResponseEntity.ok(projectMemberService.updateMemberRole(projectId,memberId,request,userId));
     }
 
     @DeleteMapping("/{memberId}")
-    public ResponseEntity<MemberResponse> deleteMember( @PathVariable Long projectId,
+    public ResponseEntity<Void> deleteMember( @PathVariable Long projectId,
                                                             @PathVariable Long memberId
                                                             ){
      Long userId=1L;
-     return ResponseEntity.ok(projectMemberService.deleteProjectMember(projectId,memberId,userId));
+    projectMemberService.deleteProjectMember(projectId,memberId,userId);
+      return ResponseEntity.noContent().build();
     }
 
 

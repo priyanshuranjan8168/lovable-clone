@@ -29,7 +29,7 @@ public class ProjectMember {
 
      @Enumerated(EnumType.STRING)
      @Column(nullable=false)
-     ProjectRole role;
+     ProjectRole projectRole;
 
      Instant invitedAt;
      Instant acceptedAt;

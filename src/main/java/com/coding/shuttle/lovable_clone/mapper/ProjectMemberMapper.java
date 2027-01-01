@@ -4,9 +4,18 @@ import com.coding.shuttle.lovable_clone.dto.member.MemberResponse;
 import com.coding.shuttle.lovable_clone.entity.ProjectMember;
 import com.coding.shuttle.lovable_clone.entity.User;
 import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
 
 @Mapper(componentModel = "spring")
 public interface ProjectMemberMapper {
-   MemberResponse toProjectMemberResponseFromOwner(User user);
+
+   @Mapping(target="userId",source = "id")
+   @Mapping(target="projectRole",constant = "OWNER")
+   MemberResponse toProjectMemberResponseFromOwner(User owner);
+
+   @Mapping(target = "userId", source = "user.id")
+   @Mapping(target = "email", source = "user.email")
+   @Mapping(target = "name", source = "user.name")
+   @Mapping(target = "projectRole", source = "projectRole")
    MemberResponse toProjectMemberResponseFromMember(ProjectMember member);
 }
